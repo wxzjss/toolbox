@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>万能工具箱 · 一站式在线工具箱</title>
+<meta name="description" content="万能工具箱：GitHub 项目搜索与加速下载、免费代理池、游戏 Mod 聚合搜索、电脑一键修复包、在线小工具、知识资源导航。">
+<script>
+  try { if (localStorage.getItem('tb-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+</script>
+<style>
+:root{
+  --bg:#070b14; --bg2:#0b1220; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --text:#e8eefc; --muted:#93a1bd; --dim:#6b7a96;
+  --brand:#38bdf8; --brand2:#818cf8; --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
+  --grad:linear-gradient(135deg,#38bdf8,#818cf8 55%,#c084fc);
+  --radius:16px; --shadow:0 18px 50px rgba(0,0,0,.45);
+}
+html[data-theme="light"]{
+  --bg:#f5f7fc; --bg2:#eef2fa; --card:#ffffff; --card2:#ffffff;
+  --line:rgba(15,23,42,.10); --line2:rgba(15,23,42,.18);
+  --text:#0f172a; --muted:#475569; --dim:#64748b;
+  --shadow:0 18px 40px rgba(15,23,42,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text); font:15px/1.65 "Segoe UI",system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(900px 480px at 12% -8%, rgba(56,189,248,.20), transparent 62%),
+    radial-gradient(820px 460px at 88% 0%, rgba(129,140,248,.20), transparent 60%),
+    radial-gradient(700px 520px at 50% 108%, rgba(192,132,252,.14), transparent 62%),
+    var(--bg);
+}
+html[data-theme="light"] body::before{
+  background:
+    radial-gradient(900px 480px at 12% -8%, rgba(56,189,248,.20), transparent 62%),
+    radial-gradient(820px 460px at 88% 0%, rgba(129,140,248,.18), transparent 60%),
+    var(--bg);
+}
+a{color:inherit; text-decoration:none}
+button,input,select,textarea{font:inherit; color:inherit}
+.wrap{width:min(1180px, calc(100% - 40px)); margin:0 auto}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icon-sm{width:15px;height:15px}
+
+/* header */
+header{
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(14px);
+  background:color-mix(in srgb, var(--bg) 78%, transparent);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+.logo-badge{
+  width:34px;height:34px;border-radius:11px;background:var(--grad);display:grid;place-items:center;
+  color:#04101f;font-weight:900;font-size:15px;box-shadow:0 8px 20px rgba(56,189,248,.35)
+}
+.logo small{display:block;font-size:11px;font-weight:500;color:var(--dim);letter-spacing:.6px}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{padding:8px 13px;border-radius:10px;color:var(--muted);font-size:14px;transition:.18s}
+.nav-links a:hover{color:var(--text);background:var(--card2)}
+.nav-tools{display:flex;gap:8px;align-items:center}
+.icon-btn{
+  width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);
+  display:grid;place-items:center;cursor:pointer;color:var(--muted);transition:.18s
+}
+.icon-btn:hover{color:var(--text);border-color:var(--line2)}
+
+/* hero */
+.hero{padding:76px 0 44px;text-align:center;position:relative}
+.hero h1{
+  margin:0 0 14px;font-size:clamp(30px,5.2vw,52px);line-height:1.15;letter-spacing:-.5px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.sub{margin:0 auto 26px;max-width:640px;color:var(--muted);font-size:16px}
+.searchbar{
+  display:flex;align-items:center;gap:10px;max-width:620px;margin:0 auto;
+  padding:8px 10px 8px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--card);
+  box-shadow:var(--shadow);backdrop-filter:blur(10px)
+}
+.searchbar svg{color:var(--dim)}
+.searchbar input{flex:1;border:0;background:transparent;outline:none;font-size:15px;padding:8px 0}
+.searchbar button{
+  border:0;border-radius:999px;padding:9px 20px;background:var(--grad);color:#04101f;font-weight:700;cursor:pointer;transition:.18s
+}
+.searchbar button:hover{filter:brightness(1.08)}
+.hero-stats{display:flex;gap:26px;justify-content:center;margin-top:30px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.hero-stats b{color:var(--text);font-size:20px;display:block;font-weight:800}
+
+/* section title */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:44px 0 18px;flex-wrap:wrap}
+.section-head h2{margin:0;font-size:23px;letter-spacing:-.2px;display:flex;align-items:center;gap:10px}
+.pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+.pill.free{color:#0a1a12;background:var(--ok);border-color:transparent}
+.pill.pro{color:#2a1500;background:var(--warn);border-color:transparent}
+.section-head p{margin:0;color:var(--dim);font-size:13px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{
+  position:relative;border:1px solid var(--line);background:var(--card);border-radius:var(--radius);
+  padding:18px;cursor:pointer;transition:.2s;overflow:hidden;text-align:left;width:100%;display:block
+}
+.card:hover{transform:translateY(-3px);border-color:var(--line2);background:var(--card2);box-shadow:var(--shadow)}
+.card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--grad);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:.2s;pointer-events:none
+}
+.card:hover::after{opacity:.55}
+.card-ico{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px;
+  background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(129,140,248,.18));border:1px solid var(--line);color:var(--brand)
+}
+.card h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:8px}
+.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.card .tag{position:absolute;top:14px;right:14px;font-size:10px;padding:2px 8px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--dim)}
+
+/* panel */
+.panel-wrap{margin-top:14px}
+.panel{
+  border:1px solid var(--line);background:var(--card);border-radius:20px;padding:22px;backdrop-filter:blur(10px);
+  box-shadow:var(--shadow);animation:rise .28s ease
+}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.panel-head h2{margin:0;font-size:19px}
+.panel-head .sp{margin-left:auto}
+.panel-intro{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+.field-label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 6px;font-weight:600;letter-spacing:.2px}
+.field{
+  width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);
+  outline:none;transition:.18s
+}
+.field:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+textarea.field{min-height:130px;resize:vertical;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.6}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row + .row{margin-top:10px}
+.btn{
+  border:1px solid var(--line2);background:var(--card2);border-radius:11px;padding:10px 16px;cursor:pointer;
+  font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:.18s
+}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.btn-primary{background:var(--grad);border-color:transparent;color:#04101f}
+.btn-primary:hover{color:#04101f;filter:brightness(1.08)}
+.btn-sm{padding:7px 12px;font-size:13px;border-radius:9px}
+.hint{color:var(--dim);font-size:12.5px;margin:10px 0 0}
+.notice{display:flex;gap:10px;padding:12px 14px;border-radius:12px;font-size:12.5px;line-height:1.6;margin-top:14px;border:1px solid var(--line);color:var(--muted)}
+.notice.warn{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.08);color:#fcd34d}
+html[data-theme="light"] .notice.warn{color:#92400e}
+
+/* results */
+.list{display:flex;flex-direction:column;gap:10px;margin-top:16px;max-height:460px;overflow:auto;padding-right:4px}
+.list::-webkit-scrollbar{width:8px}
+.list::-webkit-scrollbar-thumb{background:var(--line2);border-radius:8px}
+.item{
+  border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:var(--bg2);transition:.16s
+}
+.item:hover{border-color:var(--line2)}
+.item h4{margin:0 0 5px;font-size:14.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item h4 a{color:var(--brand)}
+.item h4 a:hover{text-decoration:underline}
+.item p{margin:0 0 8px;color:var(--muted);font-size:13px}
+.meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--dim);font-size:12px}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 10px;border-radius:8px;
+  border:1px solid var(--line2);background:var(--card);color:var(--muted);transition:.16s
+}
+.chip:hover{color:var(--brand);border-color:var(--brand)}
+.empty{color:var(--dim);font-size:13px;text-align:center;padding:26px 0}
+.badge{font-size:11px;padding:1px 7px;border-radius:6px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+.badge.ok{color:var(--ok);border-color:rgba(52,211,153,.4)}
+
+/* proxy */
+.proxy-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.proxy-stat{color:var(--muted);font-size:13px}
+.proxy-stat b{color:var(--text)}
+.proxy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:12px;max-height:340px;overflow:auto;padding-right:4px}
+.proxy-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border-radius:10px;
+  border:1px solid var(--line);background:var(--bg2);font:12.5px ui-monospace,Consolas,monospace;cursor:pointer;transition:.15s
+}
+.proxy-item:hover{border-color:var(--brand)}
+.proxy-item .p{color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.4px}
+
+/* mini tools */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13px;color:var(--muted);transition:.16s}
+.tab.active{background:var(--grad);color:#04101f;border-color:transparent;font-weight:700}
+.mini-panel[hidden]{display:none}
+.stat-row{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:10px}
+.stat-row b{color:var(--text)}
+
+/* pro */
+.pro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.pro-card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.pro-card h3{margin:0 0 8px;font-size:15px}
+.pro-card ul{margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.9}
+.pay{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.pay figure{margin:0;text-align:center}
+.pay img{width:190px;border-radius:14px;border:1px solid var(--line2);background:#fff;padding:6px;display:block}
+.pay figcaption{margin-top:10px;color:var(--muted);font-size:13px}
+html[data-theme="light"] .pay img{box-shadow:0 10px 26px rgba(15,23,42,.12)}
+
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var(--dim);font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);z-index:99;
+  background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:10px 18px;
+  font-size:13px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.22s;backdrop-filter:blur(12px)
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#backTop{
+  position:fixed;right:22px;bottom:26px;width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);
+  background:var(--card2);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:.22s;z-index:40;backdrop-filter:blur(10px)
+}
+#backTop.show{opacity:1;pointer-events:auto}
+#backTop:hover{color:var(--brand);border-color:var(--brand)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:.55s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:720px){
+  .nav{height:58px;gap:10px}
+  .nav-links{display:none}
+  .hero{padding:46px 0 26px}
+  .hero-stats{gap:16px}
+  .panel{padding:16px}
+  .pay img{width:160px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <span class="logo-badge">工</span>
+      <span>万能工具箱<small>ONLINE TOOLBOX</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#free">免费工具</a>
+      <a href="#pro">付费赞助</a>
+      <a href="#about">关于</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" id="themeBtn" title="切换主题" aria-label="切换主题">
+        <svg class="icon"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <h1>万能工具箱</h1>
+    <p class="sub">搜 GitHub 项目、聚合游戏 Mod、抓免费代理、生成系统修复包、在线小工具——一个页面全搞定，打开即用，不用安装。</p>
+    <form class="searchbar" id="searchForm">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <input id="searchInput" type="search" placeholder="搜工具：GitHub / 代理 / Mod / 修复 / JSON …" autocomplete="off">
+      <button type="submit">搜一下</button>
+    </form>
+    <div class="hero-stats">
+      <div><b id="statTools">7</b>免费工具</div>
+      <div><b>0</b>登录要求</div>
+      <div><b>0</b>数据上传</div>
+      <div><b>100%</b>浏览器本地运行</div>
+    </div>
+  </section>
+
+  <section class="wrap" id="free">
+    <div class="section-head">
+      <h2>免费工具 <span class="pill free">FREE</span></h2>
+      <p>点卡片展开，用完直接关</p>
+    </div>
+    <div class="grid" id="toolsGrid"></div>
+
+    <div class="panel-wrap" id="panelWrap" hidden></div>
+  </section>
+
+  <section class="wrap" id="pro">
+    <div class="section-head">
+      <h2>付费 / 赞助 <span class="pill pro">PRO</span></h2>
+      <p>喜欢就支持一下，服务器和域名要钱 (´｡• ᵕ •｡`)</p>
+    </div>
+    <div class="pro-grid">
+      <div class="pro-card">
+        <h3>赞助者权益</h3>
+        <ul>
+          <li>优先反馈、优先处理</li>
+          <li>定制修复包 / 定制小工具</li>
+          <li>赞助名单（可选匿名）</li>
+        </ul>
+      </div>
+      <div class="pro-card">
+        <h3>需要定制？</h3>
+        <ul>
+          <li>批量脚本 / 自动化工具</li>
+          <li>网站或小系统开发</li>
+          <li>数据处理、爬虫、翻译</li>
+        </ul>
+        <p class="hint">扫码后备注需求即可。</p>
+      </div>
+      <div class="pro-card">
+        <h3>本站承诺</h3>
+        <ul>
+          <li>不收费也能用全部免费工具</li>
+          <li>不收集你的数据</li>
+          <li>无广告、无弹窗</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pay">
+      <figure>
+        <img src="pay-wechat.png" alt="微信支付二维码" loading="lazy">
+        <figcaption>微信扫码赞助</figcaption>
+      </figure>
+      <figure>
+        <img src="pay-alipay.png" alt="支付宝二维码" loading="lazy">
+        <figcaption>支付宝扫码赞助</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap" id="about">
+    <div class="section-head">
+      <h2>关于本站</h2>
+    </div>
+    <div class="panel" style="animation:none">
+      <p class="panel-intro" style="margin:0">
+        万能工具箱是一个纯前端静态站点：所有功能都在你的浏览器里跑，不经过任何服务器，不保存任何输入内容。
+        第三方接口（GitHub、代理列表、翻译）都是公开服务，请求直接从你的浏览器发出。
+      </p>
+      <div class="notice">
+        <svg class="icon"><use href="#i-shield"/></svg>
+        <span>公开代理和第三方资源仅供学习交流，请遵守各平台条款；不要把账号密码等敏感信息走公开代理。</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="year"></span> 万能工具箱 · 纯静态站点</div>
+    <div>数据不上传 · 无广告 · 开源免费</div>
+  </div>
+</footer>
+
+<button id="backTop" title="回到顶部" aria-label="回到顶部">
+  <svg class="icon"><use href="#i-arrow-up"/></svg>
+</button>
+<div id="toast" role="status"></div>
+
+<!-- SVG 图标库 -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.3-.4 6.8-1.6 6.8-7.4A5.8 5.8 0 0 0 20.3 4 5.4 5.4 0 0 0 20.2.6S19 0 16 2.1a13.4 13.4 0 0 0-7 0C6 0 4.8.6 4.8.6A5.4 5.4 0 0 0 4.7 4 5.8 5.8 0 0 0 3 8.1c0 5.8 3.5 7 6.8 7.4a3.4 3.4 0 0 0-1 2.6V22"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3Z"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 20l-3 1-8.3-8.3a4 4 0 0 1-5-5L7 9l2-2-2.3-2.3 2-2L11 5Z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M3 21 13 11M14.5 5.5 18 9l3-3-2-2 2-2-3-1-3 3-1 1 2 2Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></symbol>
+  <symbol id="i-translate" viewBox="0 0 24 24"><path d="M4 5h10M9 3v2c0 4-2 7-5 9M7 9c0 3 3 5 6 6M13 21l4-9 4 9M15 18h5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+
+<script>
+(function(){
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  /* ---------- 通用 ---------- */
+  let toastTimer;
+  function toast(msg){
+    const t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1900);
+  }
+  async function copyText(text){
+    try { await navigator.clipboard.writeText(text); toast('已复制 ✓'); }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand('copy'); toast('已复制 ✓'); } catch(_) { toast('复制失败'); }
+      ta.remove();
+    }
+  }
+  function download(filename, content, type){
+    const blob = new Blob([content], {type: type || 'text/plain;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }
+
+  /* ---------- 主题 ---------- */
+  const themeBtn = $('themeBtn');
+  function paintThemeIcon(){
+    const light = document.documentElement.dataset.theme === 'light';
+    themeBtn.innerHTML = '<svg class="icon"><use href="#i-' + (light ? 'sun' : 'moon') + '"/></svg>';
+  }
+  themeBtn.addEventListener('click', () => {
+    const light = document.documentElement.dataset.theme === 'light';
+    if (light) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = 'light';
+    try { localStorage.setItem('tb-theme', light ? 'dark' : 'light'); } catch(e){}
+    paintThemeIcon();
+  });
+  paintThemeIcon();
+
+  /* ---------- 工具定义 ---------- */
+  const TOOLS = [
+    {id:'github',   ico:'i-github',  name:'GitHub 项目搜索',      desc:'搜仓库，一键生成多镜像加速下载链接，不用等龟速。', tags:['github','仓库','下载','加速','源码']},
+    {id:'proxy',    ico:'i-globe',   name:'免费代理池',           desc:'聚合公开代理列表，按协议筛选、一键复制或导出。', tags:['代理','proxy','ip','翻墙','网络']},
+    {id:'mod',      ico:'i-cpu',     name:'游戏 Mod 聚合',        desc:'Nexus / Steam 创意工坊 / ModDB / 3DM 一键跳转，还能翻译。', tags:['mod','游戏','n网','创意工坊','steam','翻译']},
+    {id:'repair',   ico:'i-wrench',  name:'电脑查缺失 · 修复包',  desc:'勾选要修的项目，生成 .bat 一键修复脚本，双击就跑。', tags:['修复','系统','sfc','dism','缺失','运行库','bat']},
+    {id:'mini',     ico:'i-tool',    name:'在线小工具',           desc:'JSON 格式化、Base64、URL 编解码、时间戳、字数统计。', tags:['json','base64','url','时间戳','字数','工具']},
+    {id:'knowledge',ico:'i-book',    name:'知识资源导航',         desc:'学习资料、题库、设计素材、AI 工具，分类直达。', tags:['学习','题库','素材','ai','教程','知识']},
+    {id:'novel',    ico:'i-file',    name:'番茄小说下载器',       desc:'找开源的番茄小说下载工具，附使用提示。', tags:['小说','番茄','下载','txt']}
+  ];
+
+  /* ---------- 工具卡片 ---------- */
+  const grid = $('toolsGrid');
+  function renderTools(filter){
+    const q = (filter || '').trim().toLowerCase();
+    const list = TOOLS.filter(t => !q || (t.name + ' ' + t.desc + ' ' + t.tags.join(' ')).toLowerCase().includes(q));
+    $('statTools').textContent = TOOLS.length;
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">没找到这个工具，换个词试试 (´｡• ᵕ •｡`)</div>';
+      return;
+    }
+    grid.innerHTML = list.map(t => `
+      <button class="card reveal" type="button" data-tool="${t.id}">
+        <div class="card-ico"><svg class="icon"><use href="#${t.ico}"/></svg></div>
+        <h3>${esc(t.name)}</h3>
+        <p>${esc(t.desc)}</p>
+      </button>`).join('');
+    grid.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openTool(c.dataset.tool)));
+    observeReveal();
+  }
+
+  /* ---------- 面板渲染 ---------- */
+  const panelWrap = $('panelWrap');
+  let currentTool = null;
+
+  function panelShell(id, title, ico, body){
+    return `<div class="panel" data-panel="${id}">
+      <div class="panel-head">
+        <div class="card-ico" style="margin:0"><svg class="icon"><use href="#${ico}"/></svg></div>
+        <h2>${esc(title)}</h2>
+        <button class="icon-btn sp" type="button" data-close title="收起"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      ${body}
+    </div>`;
+  }
+
+  const PANELS = {
+    github: () => panelShell('github', 'GitHub 项目搜索', 'i-github', `
+      <p class="panel-intro">输入关键词搜 GitHub 仓库（按 star 排序），结果里带加速下载链接。</p>
+      <form id="ghForm" class="row">
+        <input class="field" id="ghInput" type="search" placeholder="例如：vscode、stable-diffusion、react" style="flex:1;min-width:220px" required>
+        <button class="btn btn-primary" type="submit"><svg class="icon icon-sm"><use href="#i-search"/></svg>搜索</button>
+      </form>
+      <div class="row" style="margin-top:10px">
+        <span class="hint" style="margin:0">热门：</span>
+        <button class="chip" type="button" data-gh-hot="vscode">vscode</button>
+        <button class="chip" type="button" data-gh-hot="stable-diffusion">stable-diffusion</button>
+        <button class="chip" type="button" data-gh-hot="awesome">awesome</button>
+        <button class="chip" type="button" data-gh-hot="proxy">proxy</button>
+      </div>
+      <div class="list" id="ghResults"></div>
+      <p class="hint">加速镜像由第三方提供，可能随时失效；下载按钮会打开镜像地址。GitHub API 未登录时每小时限 60 次。</p>
+    `),
+
+    proxy: () => panelShell('proxy', '免费代理池', 'i-globe', `
+      <p class="panel-intro">从公开代理列表拉取，按协议筛选。点任意一条即可复制。</p>
+      <div class="row">
+        <button class="btn btn-primary" type="button" id="proxyRefresh"><svg class="icon icon-sm"><use href="#i-refresh"/></svg>拉取代理</button>
+        <select class="field" id="proxyProto" style="width:auto;padding:9px 12px">
+          <option value="all">全部协议</option>
+          <option value="http">HTTP</option>
+          <option value="socks4">SOCKS4</option>
+          <option value="socks5">SOCKS5</option>
+        </select>
+        <button class="btn btn-sm" type="button" id="proxyCopyAll"><svg class="icon icon-sm"><use href="#i-copy"/></svg>复制当前结果</button>
+        <button class="btn btn-sm" type="button" id="proxyExport"><svg class="icon icon-sm"><use href="#i-download"/></svg>导出 TXT</button>
+      </div>
+      <div class="proxy-bar"><span class="proxy-stat" id="proxyStat">还没拉取</span></div>
+      <div class="proxy-grid" id="proxyGrid"></div>
+      <div class="notice warn"><svg class="icon"><use href="#i-shield"/></svg><span>公开代理不稳定、有隐私风险，仅供合法测试；别用它登账号或传密码。</span></div>
+    `),
+
+    mod: () => panelShell('mod', '游戏 Mod 聚合', 'i-cpu', `
+      <p class="panel-intro">输入游戏名或 Mod 关键词，选择平台直接打开搜索结果；英文还能翻成中文。</p>
+      <form id="modForm" class="row">
+        <input class="field" id="modInput" type="search" placeholder="例如：Stardew Valley、SkyUI、黑神话" style="flex:1;min-width:220px" required>
+        <button class="btn btn-primary" type="submit"><svg class="icon icon-sm"><use href="#i-search"/></svg>聚合搜索</button>
+      </form>
+      <div class="row" style="margin-top:10px">
+        <button class="btn btn-sm" type="button" id="modTranslate"><svg class="icon icon-sm"><use href="#i-translate"/></svg>翻成中文</button>
+        <span class="hint" style="margin:0" id="modTransOut"></span>
+      </div>
+      <div class="list" id="modResults"></div>
+      <p class="hint">翻译走 MyMemory 公开接口，别输入敏感内容。第三方站点在新标签页打开。</p>
+    `),
+
+    repair: () => panelShell('repair', '电脑查缺失 · 一键修复包', 'i-wrench', `
+      <p class="panel-intro">勾选要执行的项目，生成一个 .bat 脚本，右键「以管理员身份运行」即可。</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">
+        ${[
+          ['sfc','系统文件检查（SFC）','扫描并修复系统文件'],
+          ['dism','系统映像修复（DISM）','修复 Windows 组件存储'],
+          ['chkdsk','磁盘检查','检查系统盘错误'],
+          ['net','网络重置','刷新 DNS、重置 Winsock'],
+          ['temp','清理临时文件','删除临时目录垃圾'],
+          ['vcredist','VC++ 运行库','打开微软官方运行库下载页']
+        ].map(([k,t,d]) => `
+          <label class="pro-card" style="cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:14px">
+            <input type="checkbox" data-rep="${k}" ${k==='sfc'||k==='dism'?'checked':''} style="margin-top:3px;width:16px;height:16px;accent-color:#38bdf8">
+            <span><b style="font-size:14px">${t}</b><br><span style="color:var(--muted);font-size:12.5px">${d}</span></span>
+          </label>`).join('')}
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-primary" type="button" id="repairGen"><svg class="icon icon-sm"><use href="#i-download"/></svg>生成修复包 .bat</button>
+        <button class="btn btn-sm" type="button" id="repairPreviewBtn">预览脚本</button>
+      </div>
+      <pre class="field" id="repairPreview" style="display:none;margin-top:12px;white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:12.5px"></pre>
+      <p class="hint">脚本用 UTF-8 编码并自动切 chcp 65001；SFC/DISM 需要管理员权限，耗时几分钟到十几分钟。</p>
+    `),
+
+    mini: () => panelShell('mini', '在线小工具', 'i-tool', `
+      <div class="tabs" id="miniTabs">
+        <button class="tab active" type="button" data-tab="json">JSON 格式化</button>
+        <button class="tab" type="button" data-tab="base64">Base64</button>
+        <button class="tab" type="button" data-tab="url">URL 编解码</button>
+        <button class="tab" type="button" data-tab="time">时间戳</button>
+        <button class="tab" type="button" data-tab="count">字数统计</button>
+      </div>
+      <div class="mini-panel" data-mini="json">
+        <textarea class="field" id="jsonIn" placeholder='{"hello":"world","n":1}'></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn btn-primary btn-sm" type="button" id="jsonFmt">格式化</button>
+          <button class="btn btn-sm" type="button" id="jsonMin">压缩</button>
+          <button class="btn btn-sm" type="button" id="jsonCopy">复制结果</button>
+        </div>
+        <textarea class="field" id="jsonOut" style="margin-top:10px" placeholder="结果会显示在这里"></textarea>
+      </div>
+      <div class="mini-panel" data-mini="base64" hidden>
+        <textarea class="field" id="b64In" placeholder="输入要编码或解码的内容"></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn btn-primary btn-sm" type="button" id="b64Enc">编码</button>
+          <button class="btn btn-sm" type="button" id="b64Dec">解码</button>
+          <button class="btn btn-sm" type="button" id="b64Copy">复制结果</button>
+        </div>
+        <textarea class="field" id="b64Out" style="margin-top:10px" placeholder="结果会显示在这里"></textarea>
+      </div>
+      <div class="mini-panel" data-mini="url" hidden>
+        <textarea class="field" id="urlIn" placeholder="输入网址或文本"></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn btn-primary btn-sm" type="button" id="urlEnc">编码</button>
+          <button class="btn btn-sm" type="button" id="urlDec">解码</button>
+          <button class="btn btn-sm" type="button" id="urlCopy">复制结果</button>
+        </div>
+        <textarea class="field" id="urlOut" style="margin-top:10px" placeholder="结果会显示在这里"></textarea>
+      </div>
+      <div class="mini-panel" data-mini="time" hidden>
+        <div class="row">
+          <input class="field" id="tsIn" placeholder="时间戳（秒或毫秒）" style="flex:1;min-width:180px">
+          <button class="btn btn-primary btn-sm" type="button" id="tsToDate">转日期</button>
+        </div>
+        <div class="row">
+          <input class="field" id="dtIn" type="datetime-local" style="flex:1;min-width:180px">
+          <button class="btn btn-sm" type="button" id="dtToTs">转时间戳</button>
+        </div>
+        <div class="hint" id="timeOut" style="margin-top:10px"></div>
+      </div>
+      <div class="mini-panel" data-mini="count" hidden>
+        <textarea class="field" id="cntIn" placeholder="粘贴文字，自动统计"></textarea>
+        <div class="stat-row">
+          <span>字符数（含空格）<b id="cntAll">0</b></span>
+          <span>字符数（不含空格）<b id="cntNoSpace">0</b></span>
+          <span>中文 <b id="cntCn">0</b></span>
+          <span>英文 <b id="cntEn">0</b></span>
+          <span>行数 <b id="cntLines">0</b></span>
+        </div>
+      </div>
+    `),
+
+    knowledge: () => panelShell('knowledge', '知识资源导航', 'i-book', `
+      <p class="panel-intro">分类整理的常用站点，直接点开。</p>
+      ${[
+        ['学习资料', [['中国大学MOOC','https://www.icourse163.org/'],['学堂在线','https://www.xuetangx.com/'],['B站 学习区','https://www.bilibili.com/'],['Coursera','https://www.coursera.org/'],['GitHub Awesome 合集','https://github.com/sindresorhus/awesome']]],
+        ['题库 / 考试', [['超星学习通','https://www.chaoxing.com/'],['考试宝','https://www.examcoo.com/'],['国家公务员考试网','https://www.scs.gov.cn/']]],
+        ['设计素材', [['Figma 社区','https://www.figma.com/community'],['Iconfont 图标库','https://www.iconfont.cn/'],['Unsplash 免费图','https://unsplash.com/']]],
+        ['AI 工具', [['Hugging Face','https://huggingface.co/'],['Ollama 模型库','https://ollama.com/library'],['魔搭社区','https://modelscope.cn/']]],
+        ['文档 / 规范', [['MDN Web 文档','https://developer.mozilla.org/zh-CN/'],['菜鸟教程','https://www.runoob.com/'],['阮一峰博客','https://www.ruanyifeng.com/blog/']]]
+      ].map(([cat, items]) => `
+        <div class="section-head" style="margin:22px 0 10px"><h2 style="font-size:16px">${cat}</h2></div>
+        <div class="row">
+          ${items.map(([n,u]) => `<a class="chip" href="${u}" target="_blank" rel="noopener noreferrer">${n}<svg class="icon icon-sm"><use href="#i-external"/></svg></a>`).join('')}
+        </div>`).join('')}
+    `),
+
+    novel: () => panelShell('novel', '番茄小说下载器', 'i-file', `
+      <p class="panel-intro">本站不存小说，帮你找开源下载工具，自己动手。</p>
+      <div class="row">
+        <a class="btn btn-primary" href="https://github.com/search?q=fanqienovel+downloader&type=repositories" target="_blank" rel="noopener noreferrer">在 GitHub 搜「番茄小说下载器」<svg class="icon icon-sm"><use href="#i-external"/></svg></a>
+        <a class="btn" href="https://github.com/search?q=%E7%95%AA%E8%8C%84%E5%B0%8F%E8%AF%B4+%E4%B8%8B%E8%BD%BD%E5%99%A8&type=repositories" target="_blank" rel="noopener noreferrer">中文关键词搜一下</a>
+      </div>
+      <div class="notice"><svg class="icon"><use href="#i-shield"/></svg><span>下载内容请仅限个人阅读，别传播或商用；尊重作者和平台条款。</span></div>
+    `)
+  };
+
+  function openTool(id){
+    currentTool = id;
+    if (!PANELS[id]) return;
+    panelWrap.innerHTML = PANELS[id]();
+    panelWrap.hidden = false;
+    panelWrap.querySelector('[data-close]').addEventListener('click', () => { panelWrap.hidden = true; panelWrap.innerHTML = ''; currentTool = null; });
+    panelWrap.scrollIntoView({behavior:'smooth', block:'start'});
+    if (id === 'github') bindGithub();
+    if (id === 'proxy') bindProxy();
+    if (id === 'mod') bindMod();
+    if (id === 'repair') bindRepair();
+    if (id === 'mini') bindMini();
+  }
+
+  /* ---------- GitHub ---------- */
+  function bindGithub(){
+    const form = $('ghForm'), input = $('ghInput'), out = $('ghResults');
+    const run = async (q) => {
+      q = (q || '').trim(); if (!q) return;
+      out.innerHTML = '<div class="empty">搜索中…</div>';
+      try {
+        const r = await fetch('https://api.github.com/search/repositories?q=' + encodeURIComponent(q) + '&sort=stars&order=desc&per_page=12');
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const d = await r.json();
+        if (!d.items || !d.items.length) { out.innerHTML = '<div class="empty">没搜到仓库</div>'; return; }
+        out.innerHTML = d.items.map(repo => {
+          const full = repo.full_name, branch = repo.default_branch || 'main';
+          const zip = 'https://github.com/' + full + '/archive/refs/heads/' + branch + '.zip';
+          const mirrors = [
+            ['ghproxy', 'https://ghproxy.net/' + zip],
+            ['ghfast', 'https://ghfast.top/' + zip],
+            ['gh-proxy', 'https://gh-proxy.com/' + zip]
+          ];
+          return `<div class="item">
+            <h4><a href="${esc(repo.html_url)}" target="_blank" rel="noopener noreferrer">${esc(full)}</a>
+              <span class="badge">★ ${repo.stargazers_count}</span>
+              ${repo.language ? `<span class="badge">${esc(repo.language)}</span>` : ''}
+            </h4>
+            <p>${esc(repo.description || '（没有简介）')}</p>
+            <div class="meta">
+              <span>更新 ${new Date(repo.updated_at).toLocaleDateString()}</span>
+              <span>Fork ${repo.forks_count}</span>
+            </div>
+            <div class="links">
+              <a class="chip" href="${esc(repo.html_url)}" target="_blank" rel="noopener noreferrer">仓库页<svg class="icon icon-sm"><use href="#i-external"/></svg></a>
+              <a class="chip" href="${esc(zip)}" target="_blank" rel="noopener noreferrer">官方 ZIP<svg class="icon icon-sm"><use href="#i-download"/></svg></a>
+              ${mirrors.map(([n,u]) => `<a class="chip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${n}<svg class="icon icon-sm"><use href="#i-download"/></svg></a>`).join('')}
+            </div>
+          </div>`;
+        }).join('');
+      } catch (e) {
+        out.innerHTML = '<div class="empty">搜索失败：' + esc(e.message) + '（可能是网络或 GitHub 限流）</div>';
+      }
+    };
+    form.addEventListener('submit', (e) => { e.preventDefault(); run(input.value); });
+    panelWrap.querySelectorAll('[data-gh-hot]').forEach(b => b.addEventListener('click', () => { input.value = b.dataset.ghHot; run(input.value); }));
+    input.focus();
+  }
+
+  /* ---------- 代理 ---------- */
+  let proxyAll = [];
+  function parseProxyLine(line){
+    line = line.trim(); if (!line || line.startsWith('#')) return null;
+    let proto = 'http', addr = line;
+    const m = line.match(/^(https?|socks4|socks5):\/\/(.+)$/i);
+    if (m) { proto = m[1].toLowerCase(); addr = m[2]; }
+    else if (line.includes(',')) { const p = line.split(','); if (p.length >= 2) { addr = p[0] + ':' + p[1]; proto = (p[2]||'http').toLowerCase(); } }
+    addr = addr.replace(/^\/+|\/+$/g, '').split('/')[0];
+    if (!/^[\w.\-]+:\d+$/.test(addr)) return null;
+    return {proto: proto === 'https' ? 'http' : proto, addr};
+  }
+  function renderProxy(){
+    const proto = $('proxyProto').value;
+    const list = proxyAll.filter(p => proto === 'all' || p.proto === proto);
+    $('proxyStat').innerHTML = '共 <b>' + proxyAll.length + '</b> 条，当前筛选 <b>' + list.length + '</b> 条';
+    $('proxyGrid').innerHTML = list.slice(0, 600).map(p => `
+      <div class="proxy-item" data-copy="${esc(p.proto + '://' + p.addr)}" title="点击复制">
+        <span>${esc(p.addr)}</span><span class="p">${esc(p.proto)}</span>
+      </div>`).join('') || '<div class="empty" style="grid-column:1/-1">没有符合条件的代理</div>';
+    $('proxyGrid').querySelectorAll('.proxy-item').forEach(el => el.addEventListener('click', () => copyText(el.dataset.copy)));
+    window.__proxyFiltered = list;
+  }
+  function bindProxy(){
+    const load = async () => {
+      $('proxyStat').textContent = '拉取中…';
+      $('proxyGrid').innerHTML = '';
+      const sources = [
+        'https://cdn.jsdelivr.net/gh/TheSpeedX/PROXY-List@master/http.txt',
+        'https://cdn.jsdelivr.net/gh/TheSpeedX/PROXY-List@master/socks4.txt',
+        'https://cdn.jsdelivr.net/gh/TheSpeedX/PROXY-List@master/socks5.txt',
+        'https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/all/data.txt'
+      ];
+      const seen = new Set(); proxyAll = [];
+      const results = await Promise.allSettled(sources.map(u => fetch(u).then(r => r.ok ? r.text() : Promise.reject(new Error('HTTP ' + r.status)))));
+      results.forEach(res => {
+        if (res.status !== 'fulfilled') return;
+        res.value.split(/\r?\n/).forEach(line => {
+          const p = parseProxyLine(line);
+          if (p && !seen.has(p.proto + '://' + p.addr)) { seen.add(p.proto + '://' + p.addr); proxyAll.push(p); }
+        });
+      });
+      if (!proxyAll.length) { $('proxyStat').textContent = '拉取失败（源站不可达或被限流）'; return; }
+      renderProxy();
+    };
+    $('proxyRefresh').addEventListener('click', load);
+    $('proxyProto').addEventListener('change', renderProxy);
+    $('proxyCopyAll').addEventListener('click', () => {
+      const t = (window.__proxyFiltered || []).map(p => p.proto + '://' + p.addr).join('\n');
+      if (!t) return toast('还没有数据'); copyText(t);
+    });
+    $('proxyExport').addEventListener('click', () => {
+      const t = (window.__proxyFiltered || []).map(p => p.proto + '://' + p.addr).join('\n');
+      if (!t) return toast('还没有数据'); download('proxies.txt', t);
+    });
+    load();
+  }
+
+  /* ---------- Mod ---------- */
+  function bindMod(){
+    const form = $('modForm'), input = $('modInput'), out = $('modResults');
+    const run = (q) => {
+      q = q.trim(); if (!q) return;
+      const enc = encodeURIComponent(q);
+      const links = [
+        ['Nexus Mods', 'https://www.nexusmods.com/search/?gsearch=' + enc, '全球最大的 Mod 站，英文为主'],
+        ['Steam 创意工坊', 'https://steamcommunity.com/workshop/browse/?appid=0&searchtext=' + enc + '&browsesort=textsearch&section=readytouseitems', 'Steam 游戏 Mod'],
+        ['ModDB', 'https://www.moddb.com/search?q=' + enc, '独立游戏 Mod 与模组'],
+        ['3DM Mod 站', 'https://so.3dmgame.com/?q=' + enc, '中文 Mod 资源'],
+        ['游民星空', 'https://so.gamersky.com/?q=' + enc, '中文攻略与资源']
+      ];
+      out.innerHTML = links.map(([n,u,d]) => `
+        <div class="item">
+          <h4><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)} · ${esc(q)}</a></h4>
+          <p>${esc(d)}</p>
+          <div class="links"><a class="chip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">打开搜索<svg class="icon icon-sm"><use href="#i-external"/></svg></a></div>
+        </div>`).join('');
+    };
+    form.addEventListener('submit', (e) => { e.preventDefault(); run(input.value); });
+    $('modTranslate').addEventListener('click', async () => {
+      const q = input.value.trim(); if (!q) return toast('先输入要翻译的词');
+      $('modTransOut').textContent = '翻译中…';
+      try {
+        const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(q) + '&langpair=en|zh-CN');
+        const d = await r.json();
+        const t = d && d.responseData && d.responseData.translatedText;
+        $('modTransOut').textContent = t ? '中文：' + t : '翻译失败';
+      } catch (e) { $('modTransOut').textContent = '翻译失败：' + e.message; }
+    });
+    input.focus();
+  }
+
+  /* ---------- 修复包 ---------- */
+  function bindRepair(){
+    const build = () => {
+      const picked = [...panelWrap.querySelectorAll('[data-rep]:checked')].map(c => c.dataset.rep);
+      const lines = ['@echo off', 'chcp 65001 >nul', 'title 万能工具箱 · 系统修复', 'echo ============================================', 'echo   万能工具箱 · 系统修复脚本', 'echo ============================================', 'echo.'];
+      if (picked.includes('sfc')) lines.push('echo [1/5] 正在检查并修复系统文件（SFC）...', 'sfc /scannow', 'echo.');
+      if (picked.includes('dism')) lines.push('echo [2/5] 正在修复系统映像（DISM）...', 'DISM /Online /Cleanup-Image /RestoreHealth', 'echo.');
+      if (picked.includes('chkdsk')) lines.push('echo [3/5] 正在检查系统盘...', 'chkdsk C: /scan', 'echo.');
+      if (picked.includes('net')) lines.push('echo [4/5] 正在重置网络...', 'ipconfig /flushdns', 'netsh winsock reset', 'netsh int ip reset', 'echo.');
+      if (picked.includes('temp')) lines.push('echo [5/5] 正在清理临时文件...', 'del /q /f /s "%TEMP%\\*" >nul 2>nul', 'del /q /f /s "%WINDIR%\\Temp\\*" >nul 2>nul', 'echo.');
+      if (picked.includes('vcredist')) lines.push('echo 正在打开 VC++ 运行库下载页...', 'start https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist', 'echo.');
+      lines.push('echo.', 'echo 全部完成！按任意键退出。', 'pause >nul');
+      return lines.join('\r\n');
+    };
+    $('repairPreviewBtn').addEventListener('click', () => {
+      const pre = $('repairPreview'); pre.style.display = 'block'; pre.textContent = build();
+    });
+    $('repairGen').addEventListener('click', () => {
+      const picked = [...panelWrap.querySelectorAll('[data-rep]:checked')];
+      if (!picked.length) return toast('至少勾一项');
+      download('系统修复包.bat', build(), 'application/octet-stream');
+      toast('已生成 .bat，右键「以管理员身份运行」');
+    });
+  }
+
+  /* ---------- 小工具 ---------- */
+  function bindMini(){
+    const tabs = $('miniTabs');
+    tabs.addEventListener('click', (e) => {
+      const b = e.target.closest('.tab'); if (!b) return;
+      tabs.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b));
+      panelWrap.querySelectorAll('.mini-panel').forEach(p => p.hidden = p.dataset.mini !== b.dataset.tab);
+    });
+
+    // JSON
+    $('jsonFmt').addEventListener('click', () => {
+      try { $('jsonOut').value = JSON.stringify(JSON.parse($('jsonIn').value), null, 2); toast('格式化完成'); }
+      catch (e) { $('jsonOut').value = '解析失败：' + e.message; }
+    });
+    $('jsonMin').addEventListener('click', () => {
+      try { $('jsonOut').value = JSON.stringify(JSON.parse($('jsonIn').value)); toast('压缩完成'); }
+      catch (e) { $('jsonOut').value = '解析失败：' + e.message; }
+    });
+    $('jsonCopy').addEventListener('click', () => copyText($('jsonOut').value));
+
+    // Base64
+    const utf8ToB64 = (s) => btoa(unescape(encodeURIComponent(s)));
+    const b64ToUtf8 = (s) => decodeURIComponent(escape(atob(s.replace(/\s+/g, ''))));
+    $('b64Enc').addEventListener('click', () => { try { $('b64Out').value = utf8ToB64($('b64In').value); } catch(e){ $('b64Out').value = '失败：' + e.message; } });
+    $('b64Dec').addEventListener('click', () => { try { $('b64Out').value = b64ToUtf8($('b64In').value); } catch(e){ $('b64Out').value = '解码失败：' + e.message; } });
+    $('b64Copy').addEventListener('click', () => copyText($('b64Out').value));
+
+    // URL
+    $('urlEnc').addEventListener('click', () => { try { $('urlOut').value = encodeURIComponent($('urlIn').value); } catch(e){} });
+    $('urlDec').addEventListener('click', () => { try { $('urlOut').value = decodeURIComponent($('urlIn').value); } catch(e){ $('urlOut').value = '解码失败：' + e.message; } });
+    $('urlCopy').addEventListener('click', () => copyText($('urlOut').value));
+
+    // 时间戳
+    $('tsToDate').addEventListener('click', () => {
+      const v = $('tsIn').value.trim(); if (!v) return;
+      const n = Number(v); if (isNaN(n)) { $('timeOut').textContent = '不是数字'; return; }
+      const d = new Date(n < 1e12 ? n * 1000 : n);
+      $('timeOut').textContent = d.toLocaleString('zh-CN') + '（' + d.toISOString() + '）';
+    });
+    $('dtToTs').addEventListener('click', () => {
+      const v = $('dtIn').value; if (!v) return;
+      const d = new Date(v);
+      $('timeOut').textContent = '秒：' + Math.floor(d.getTime()/1000) + '　毫秒：' + d.getTime();
+    });
+
+    // 字数
+    const cnt = $('cntIn');
+    cnt.addEventListener('input', () => {
+      const s = cnt.value;
+      $('cntAll').textContent = s.length;
+      $('cntNoSpace').textContent = s.replace(/\s/g, '').length;
+      $('cntCn').textContent = (s.match(/[\u4e00-\u9fa5]/g) || []).length;
+      $('cntEn').textContent = (s.match(/[A-Za-z]/g) || []).length;
+      $('cntLines').textContent = s ? s.split(/\r?\n/).length : 0;
+    });
+  }
+
+  /* ---------- 顶部搜索 ---------- */
+  $('searchForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = $('searchInput').value.trim();
+    renderTools(q);
+    document.getElementById('free').scrollIntoView({behavior:'smooth', block:'start'});
+    if (q && !grid.querySelector('.card')) toast('没找到匹配的工具');
+  });
+
+  /* ---------- 出现动画 ---------- */
+  let io;
+  function observeReveal(){
+    if (!('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')); return; }
+    if (!io) io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {threshold: .08});
+    document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
+  }
+
+  /* ---------- 回到顶部 ---------- */
+  const backTop = $('backTop');
+  window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 480), {passive:true});
+  backTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  /* ---------- 启动 ---------- */
+  $('year').textContent = new Date().getFullYear();
+  renderTools('');
+  observeReveal();
+})();
+</script>
+</body>
+</html>
