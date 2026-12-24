@@ -701,6 +701,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
     return {proto: proto === 'https' ? 'http' : proto, addr};
   }
   function renderProxy(){
+    if (!$('proxyProto')) return; // 面板已关闭（异步回来时可能已卸载）
     const proto = $('proxyProto').value;
     const list = proxyAll.filter(p => proto === 'all' || p.proto === proto);
     $('proxyStat').innerHTML = '共 <b>' + proxyAll.length + '</b> 条，当前筛选 <b>' + list.length + '</b> 条';
@@ -730,6 +731,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
           if (p && !seen.has(p.proto + '://' + p.addr)) { seen.add(p.proto + '://' + p.addr); proxyAll.push(p); }
         });
       });
+      if (!$('proxyStat')) return;
       if (!proxyAll.length) { $('proxyStat').textContent = '拉取失败（源站不可达或被限流）'; return; }
       renderProxy();
     };
