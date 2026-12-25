@@ -232,6 +232,15 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
 .reveal{opacity:0;transform:translateY(14px);transition:.55s cubic-bezier(.2,.7,.3,1)}
 .reveal.in{opacity:1;transform:none}
 
+/* 赞助 CTA + 弹窗 */
+.sponsor-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.sponsor-mask{position:fixed;inset:0;z-index:200;background:rgba(4,8,18,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.sponsor-mask[hidden]{display:none}
+.sponsor-dialog{position:relative;width:100%;max-width:460px;padding:24px;border:1px solid var(--line2);border-radius:18px;background:var(--bg2);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.sponsor-dialog .icon-btn.sp{position:absolute;top:12px;right:12px}
+.sponsor-dialog h3{margin:0 0 6px}
+.sponsor-dialog .pay{margin-top:6px}
+
 @media (max-width:720px){
   .nav{height:58px;gap:10px}
   .nav-links{display:none}
@@ -239,6 +248,8 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
   .hero-stats{gap:16px}
   .panel{padding:16px}
   .pay img{width:160px}
+  .mod-orig{font-size:11.5px;color:var(--dim);margin:-2px 0 4px}
+.mod-desc{font-size:13px;color:var(--muted);line-height:1.55;margin:6px 0 0}
 }
 </style>
 </head>
@@ -322,16 +333,16 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
         </ul>
       </div>
     </div>
-    <div class="pay">
-      <figure>
-        <img src="pay-wechat.png" alt="微信支付二维码" loading="lazy">
-        <figcaption>微信扫码赞助</figcaption>
-      </figure>
-      <figure>
-        <img src="pay-alipay.png" alt="支付宝二维码" loading="lazy">
-        <figcaption>支付宝扫码赞助</figcaption>
-      </figure>
+    <div class="sponsor-cta">
+      <div>
+        <h3 style="margin:0 0 4px">觉得好用？请我喝杯奶茶</h3>
+        <p class="hint" style="margin:0">赞助全凭自愿，免费工具照常全部可用。</p>
+      </div>
+      <button class="btn btn-primary" type="button" id="sponsorBtn" style="margin-left:auto">
+        <svg class="icon icon-sm"><use href="#i-shield"/></svg> 赞助本站
+      </button>
     </div>
+
   </section>
 
   <section class="wrap" id="about">
@@ -362,6 +373,25 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
   <svg class="icon"><use href="#i-arrow-up"/></svg>
 </button>
 <div id="toast" role="status"></div>
+<!-- 赞助弹窗 -->
+<div class="sponsor-mask" id="sponsorModal" hidden>
+  <div class="sponsor-dialog" role="dialog" aria-modal="true" aria-labelledby="sponsorTitle">
+    <button class="icon-btn sp" type="button" id="sponsorClose" title="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+    <h3 id="sponsorTitle">赞助本站</h3>
+    <p class="hint" style="margin:0 0 14px">扫码即可，备注需求也行；不赞助也照样用全部免费工具。</p>
+    <div class="pay">
+      <figure>
+        <img src="pay-wechat.png" alt="微信支付二维码" loading="lazy">
+        <figcaption>微信扫码赞助</figcaption>
+      </figure>
+      <figure>
+        <img src="pay-alipay.png" alt="支付宝二维码" loading="lazy">
+        <figcaption>支付宝扫码赞助</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
 
 <!-- SVG 图标库 -->
 <svg style="display:none" aria-hidden="true">
@@ -430,11 +460,11 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
   const TOOLS = [
     {id:'github',   ico:'i-github',  name:'GitHub 项目搜索',      desc:'搜仓库，一键生成多镜像加速下载链接，不用等龟速。', tags:['github','仓库','下载','加速','源码']},
     {id:'proxy',    ico:'i-globe',   name:'免费代理池',           desc:'聚合公开代理列表，按协议筛选、一键复制或导出。', tags:['代理','proxy','ip','翻墙','网络']},
-    {id:'mod',      ico:'i-cpu',     name:'游戏 Mod 聚合',        desc:'Nexus / Steam 创意工坊 / ModDB / 3DM 一键跳转，还能翻译。', tags:['mod','游戏','n网','创意工坊','steam','翻译']},
+    {id:'mod',      ico:'i-cpu',     name:'游戏 Mod 浏览',        desc:'选 Mod 站 + 游戏，列出该游戏的 Mod：自动翻译、可筛选。', tags:['mod','游戏','modrinth','翻译','筛选']},
     {id:'repair',   ico:'i-wrench',  name:'电脑查缺失 · 修复包',  desc:'勾选要修的项目，生成 .bat 一键修复脚本，双击就跑。', tags:['修复','系统','sfc','dism','缺失','运行库','bat']},
     {id:'mini',     ico:'i-tool',    name:'在线小工具',           desc:'JSON 格式化、Base64、URL 编解码、时间戳、字数统计。', tags:['json','base64','url','时间戳','字数','工具']},
     {id:'knowledge',ico:'i-book',    name:'知识资源导航',         desc:'学习资料、题库、设计素材、AI 工具，分类直达。', tags:['学习','题库','素材','ai','教程','知识']},
-    {id:'novel',    ico:'i-file',    name:'番茄小说下载器',       desc:'找开源的番茄小说下载工具，附使用提示。', tags:['小说','番茄','下载','txt']}
+    {id:'novel',    ico:'i-file',    name:'番茄小说搜索',         desc:'输入书名或作者，直达番茄搜索结果；也能贴书号看。', tags:['小说','番茄','搜索','看书','txt']}
   ];
 
   /* ---------- 工具卡片 ---------- */
@@ -508,18 +538,44 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
       <div class="notice warn"><svg class="icon"><use href="#i-shield"/></svg><span>公开代理不稳定、有隐私风险，仅供合法测试；别用它登账号或传密码。</span></div>
     `),
 
-    mod: () => panelShell('mod', '游戏 Mod 聚合', 'i-cpu', `
-      <p class="panel-intro">输入游戏名或 Mod 关键词，选择平台直接打开搜索结果；英文还能翻成中文。</p>
-      <form id="modForm" class="row">
-        <input class="field" id="modInput" type="search" placeholder="例如：Stardew Valley、SkyUI、黑神话" style="flex:1;min-width:220px" required>
-        <button class="btn btn-primary" type="submit"><svg class="icon icon-sm"><use href="#i-search"/></svg>聚合搜索</button>
+    mod: () => panelShell('mod', '游戏 Mod 浏览', 'i-cpu', `
+      <p class="panel-intro">选个 Mod 站、再选个游戏，直接列出这个游戏的 Mod；英文标题和简介自动翻成中文，还能按分类、加载器、排序来筛。</p>
+      <div class="row" style="align-items:flex-end">
+        <label class="field-label" style="margin:0;flex:0 0 auto">Mod 站
+          <select class="field" id="modSite" style="margin-top:4px;min-width:140px"></select>
+        </label>
+        <label class="field-label" style="margin:0;flex:0 0 auto">游戏
+          <select class="field" id="modGame" style="margin-top:4px;min-width:160px"></select>
+        </label>
+        <label class="field-label" style="margin:0;flex:0 0 auto">加载器
+          <select class="field" id="modLoader" style="margin-top:4px;min-width:110px">
+            <option value="">全部</option>
+            <option value="fabric">Fabric</option>
+            <option value="forge">Forge</option>
+            <option value="neoforge">NeoForge</option>
+            <option value="quilt">Quilt</option>
+          </select>
+        </label>
+        <label class="field-label" style="margin:0;flex:0 0 auto">排序
+          <select class="field" id="modSort" style="margin-top:4px;min-width:110px">
+            <option value="relevance">相关度</option>
+            <option value="downloads">下载最多</option>
+            <option value="follows">关注最多</option>
+            <option value="newest">最新发布</option>
+          </select>
+        </label>
+      </div>
+      <form id="modForm" class="row" style="margin-top:10px">
+        <input class="field" id="modInput" type="search" placeholder="搜 Mod 名 / 作者 / 功能，留空就看热门" style="flex:1;min-width:220px">
+        <button class="btn btn-primary" type="submit"><svg class="icon icon-sm"><use href="#i-search"/></svg>搜索</button>
       </form>
+      <div class="row" id="modCats" style="margin-top:10px;gap:6px"></div>
+      <div class="list" id="modResults"><div class="empty">选好站和游戏，点搜索就能看</div></div>
       <div class="row" style="margin-top:10px">
-        <button class="btn btn-sm" type="button" id="modTranslate"><svg class="icon icon-sm"><use href="#i-translate"/></svg>翻成中文</button>
+        <button class="btn btn-sm" type="button" id="modTranslate"><svg class="icon icon-sm"><use href="#i-translate"/></svg>重试翻译</button>
         <span class="hint" style="margin:0" id="modTransOut"></span>
       </div>
-      <div class="list" id="modResults"></div>
-      <p class="hint">翻译走 MyMemory 公开接口，别输入敏感内容。第三方站点在新标签页打开。</p>
+      <p class="hint">Modrinth 跨域接口开着，站内直接出列表；CurseForge / Nexus Mods / Thunderstore 没开跨域，选它们就跳去官网看。翻译走 MyMemory 公开接口，仅供参考。</p>
     `),
 
     repair: () => panelShell('repair', '电脑查缺失 · 一键修复包', 'i-wrench', `
@@ -619,13 +675,14 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
         </div>`).join('')}
     `),
 
-    novel: () => panelShell('novel', '番茄小说下载器', 'i-file', `
-      <p class="panel-intro">本站不存小说，帮你找开源下载工具，自己动手。</p>
-      <div class="row">
-        <a class="btn btn-primary" href="https://github.com/search?q=fanqienovel+downloader&type=repositories" target="_blank" rel="noopener noreferrer">在 GitHub 搜「番茄小说下载器」<svg class="icon icon-sm"><use href="#i-external"/></svg></a>
-        <a class="btn" href="https://github.com/search?q=%E7%95%AA%E8%8C%84%E5%B0%8F%E8%AF%B4+%E4%B8%8B%E8%BD%BD%E5%99%A8&type=repositories" target="_blank" rel="noopener noreferrer">中文关键词搜一下</a>
-      </div>
-      <div class="notice"><svg class="icon"><use href="#i-shield"/></svg><span>下载内容请仅限个人阅读，别传播或商用；尊重作者和平台条款。</span></div>
+    novel: () => panelShell('novel', '番茄小说搜索', 'i-file', `
+      <p class="panel-intro">输入书名或作者名，一站直达番茄小说的搜索结果页；也能直接贴书号打开那本书。</p>
+      <form id="novelForm" class="row">
+        <input class="field" id="novelInput" type="search" placeholder="例如：斗破苍穹 / 作者名 / 书号 7143038691944959011" style="flex:1;min-width:220px" required>
+        <button class="btn btn-primary" type="submit"><svg class="icon icon-sm"><use href="#i-search"/></svg>搜一下</button>
+      </form>
+      <div class="list" id="novelResults"><div class="empty">搜出来点「去番茄小说搜」就能直接看</div></div>
+      <p class="hint">番茄站的接口没开放跨域，所以站内没法直接抓目录和正文；这里帮你直达它的搜索页，看和下载都在官方页面里完成。</p>
     `)
   };
 
@@ -641,6 +698,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
     if (id === 'mod') bindMod();
     if (id === 'repair') bindRepair();
     if (id === 'mini') bindMini();
+    if (id === 'novel') bindNovel();
   }
 
   /* ---------- GitHub ---------- */
@@ -749,35 +807,163 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
   }
 
   /* ---------- Mod ---------- */
+  /* ---------- Mod 浏览 ---------- */
   function bindMod(){
-    const form = $('modForm'), input = $('modInput'), out = $('modResults');
-    const run = (q) => {
-      q = q.trim(); if (!q) return;
-      const enc = encodeURIComponent(q);
-      const links = [
-        ['Nexus Mods', 'https://www.nexusmods.com/search/?gsearch=' + enc, '全球最大的 Mod 站，英文为主'],
-        ['Steam 创意工坊', 'https://steamcommunity.com/workshop/browse/?appid=0&searchtext=' + enc + '&browsesort=textsearch&section=readytouseitems', 'Steam 游戏 Mod'],
-        ['ModDB', 'https://www.moddb.com/search?q=' + enc, '独立游戏 Mod 与模组'],
-        ['3DM Mod 站', 'https://so.3dmgame.com/?q=' + enc, '中文 Mod 资源'],
-        ['游民星空', 'https://so.gamersky.com/?q=' + enc, '中文攻略与资源']
-      ];
-      out.innerHTML = links.map(([n,u,d]) => `
-        <div class="item">
-          <h4><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)} · ${esc(q)}</a></h4>
-          <p>${esc(d)}</p>
-          <div class="links"><a class="chip" href="${esc(u)}" target="_blank" rel="noopener noreferrer">打开搜索<svg class="icon icon-sm"><use href="#i-external"/></svg></a></div>
-        </div>`).join('');
+    const SITES = {
+      modrinth: { name: 'Modrinth（站内直连）', games: { minecraft: 'Minecraft' } },
+      curseforge: { name: 'CurseForge（跳官网）', games: { minecraft: 'Minecraft', 'stardew-valley': 'Stardew Valley', skyrimspecialedition: 'Skyrim SE', cyberpunk2077: 'Cyberpunk 2077' } },
+      nexusmods: { name: 'Nexus Mods（跳官网）', games: { skyrimspecialedition: 'Skyrim SE', fallout4: 'Fallout 4', baldursgate3: "Baldur's Gate 3", thewitcher3: 'The Witcher 3', stardewvalley: 'Stardew Valley' } },
+      thunderstore: { name: 'Thunderstore（跳官网）', games: { 'lethal-company': 'Lethal Company', 'riskofrain2': 'Risk of Rain 2', valheim: 'Valheim', 'v-rising': 'V Rising', 'hollow-knight': 'Hollow Knight' } }
     };
-    form.addEventListener('submit', (e) => { e.preventDefault(); run(input.value); });
-    $('modTranslate').addEventListener('click', async () => {
-      const q = input.value.trim(); if (!q) return toast('先输入要翻译的词');
-      $('modTransOut').textContent = '翻译中…';
+    const CATS = [['', '全部'], ['optimization', '优化'], ['technology', '科技'], ['magic', '魔法'], ['adventure', '冒险'], ['worldgen', '世界生成'], ['utility', '实用'], ['decoration', '装饰'], ['equipment', '装备'], ['food', '食物'], ['mobs', '生物'], ['library', '库']];
+
+    const form = $('modForm'), out = $('modResults'), input = $('modInput');
+    const siteSel = $('modSite'), gameSel = $('modGame'), loaderSel = $('modLoader'), sortSel = $('modSort');
+    const catBox = $('modCats'), trOut = $('modTransOut');
+    if (!form || !out || !siteSel) return;
+
+    let cat = '', lastHits = [], translating = false;
+    const TR = new Map();
+    try { const raw = localStorage.getItem('tb-mod-tr'); if (raw) JSON.parse(raw).forEach(([k, v]) => TR.set(k, v)); } catch (e) {}
+    const saveTR = () => { try { localStorage.setItem('tb-mod-tr', JSON.stringify([...TR].slice(-300))); } catch (e) {} };
+
+    siteSel.innerHTML = Object.keys(SITES).map(k => '<option value="' + k + '">' + esc(SITES[k].name) + '</option>').join('');
+    const fillGames = () => {
+      const g = SITES[siteSel.value].games;
+      gameSel.innerHTML = Object.keys(g).map(k => '<option value="' + k + '">' + esc(g[k]) + '</option>').join('');
+    };
+    const fillCats = () => {
+      catBox.innerHTML = CATS.map(([v, n]) => '<button class="chip' + (cat === v ? ' active' : '') + '" type="button" data-cat="' + v + '">' + n + '</button>').join('');
+    };
+    fillGames(); fillCats();
+
+    const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'k' : String(n || 0);
+
+    const renderLinkOut = () => {
+      const site = siteSel.value, g = gameSel.value, q = input.value.trim() || SITES[site].games[g];
+      const map = {
+        curseforge: x => 'https://www.curseforge.com/' + x,
+        nexusmods: x => 'https://www.nexusmods.com/' + x,
+        thunderstore: x => 'https://thunderstore.io/c/' + x + '/'
+      };
+      const host = site === 'curseforge' ? 'curseforge.com' : site === 'nexusmods' ? 'nexusmods.com' : 'thunderstore.io';
+      out.innerHTML = '<div class="empty">这个站没开跨域接口，站内列不出来，点按钮去官网看：</div>' +
+        '<div class="item"><h4>' + esc(SITES[site].games[g]) + '</h4><div class="links">' +
+        '<a class="chip" href="' + esc(map[site](g)) + '" target="_blank" rel="noopener noreferrer">打开该游戏页<svg class="icon icon-sm"><use href="#i-external"/></svg></a>' +
+        '<a class="chip" href="https://www.bing.com/search?q=' + encodeURIComponent(q + ' site:' + host) + '" target="_blank" rel="noopener noreferrer">必应搜「' + esc(q) + '」</a>' +
+        '</div></div>';
+      if (trOut) trOut.textContent = '';
+    };
+
+    const showResults = () => {
+      if (!lastHits.length) { out.innerHTML = '<div class="empty">没搜到，换个关键词或换个筛选试试</div>'; return; }
+      out.innerHTML = lastHits.map(h => {
+        const cleanT = (x) => (x || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+        const tT = cleanT(TR.get(h.title)), tD = cleanT(TR.get(h.description));
+        return '<div class="item">' +
+          '<h4><a href="https://modrinth.com/mod/' + esc(h.slug) + '" target="_blank" rel="noopener noreferrer">' + esc(tT || h.title) + '</a></h4>' +
+          (tT ? '<div class="mod-orig">' + esc(h.title) + '</div>' : '') +
+          '<div class="meta"><span>' + esc(h.author) + '</span><span>下载 ' + fmt(h.downloads) + '</span><span>关注 ' + fmt(h.follows) + '</span></div>' +
+          '<div class="mod-desc">' + esc(tD || h.description || '') + '</div>' +
+          (tD ? '<div class="mod-desc" style="color:var(--dim);font-size:12px">' + esc(h.description || '') + '</div>' : '') +
+          '<div class="links">' + (h.categories || []).slice(0, 6).map(c => '<span class="chip">' + esc(c) + '</span>').join('') + '</div>' +
+          '</div>';
+      }).join('');
+    };
+
+    const trOne = async (text) => {
+      if (!text || TR.has(text)) return (TR.get(text) || '').replace(/<[^>]+>/g, '').trim();
+      if (!/[a-zA-Z]/.test(text)) return '';
       try {
-        const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(q) + '&langpair=en|zh-CN');
+        const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text.slice(0, 450)) + '&langpair=en|zh-CN');
         const d = await r.json();
-        const t = d && d.responseData && d.responseData.translatedText;
-        $('modTransOut').textContent = t ? '中文：' + t : '翻译失败';
-      } catch (e) { $('modTransOut').textContent = '翻译失败：' + e.message; }
+        let t = (d && d.responseData && d.responseData.translatedText) || '';
+        t = t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+        if (t && t !== text) { TR.set(text, t); saveTR(); return t; }
+      } catch (e) {}
+      return '';
+    };
+
+    const translateAll = async () => {
+      if (translating) return;
+      translating = true;
+      if (trOut) trOut.textContent = '自动翻译中…';
+      let n = 0;
+      const jobs = [];
+      for (const h of lastHits) {
+        jobs.push(trOne(h.title).then(v => { if (v) n++; }));
+        if (h.description) jobs.push(trOne(h.description).then(v => { if (v) n++; }));
+      }
+      await Promise.all(jobs);
+      translating = false;
+      if (trOut) trOut.textContent = n ? '已翻好 ' + n + ' 条（机器翻译）' : (lastHits.length ? '翻译没成功，先看原文吧' : '');
+      showResults();
+    };
+
+    let modSeq = 0;
+    const loadModrinth = async () => {
+      const mySeq = ++modSeq;
+      out.innerHTML = '<div class="empty">加载中…</div>';
+      const facets = [['project_type:mod']];
+      if (cat) facets.push(['categories:' + cat]);
+      if (loaderSel.value) facets.push(['categories:' + loaderSel.value]);
+      const p = new URLSearchParams({ limit: '12', index: sortSel.value || 'relevance', query: input.value.trim(), facets: JSON.stringify(facets) });
+      try {
+        const r = await fetch('https://api.modrinth.com/v2/search?' + p.toString());
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const d = await r.json();
+        if (mySeq !== modSeq) return;
+        lastHits = d.hits || [];
+        showResults();
+        if (lastHits.length) translateAll();
+      } catch (e) {
+        out.innerHTML = '<div class="empty">搜不出来：' + esc(String(e.message || e)) + '</div>';
+      }
+    };
+
+    siteSel.addEventListener('change', () => {
+      fillGames();
+      loaderSel.disabled = siteSel.value !== 'modrinth';
+      if (siteSel.value === 'modrinth') loadModrinth(); else renderLinkOut();
+    });
+    gameSel.addEventListener('change', () => { if (siteSel.value !== 'modrinth') renderLinkOut(); });
+    catBox.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-cat]'); if (!b) return;
+      cat = b.dataset.cat; fillCats();
+      if (siteSel.value === 'modrinth') loadModrinth();
+    });
+    loaderSel.addEventListener('change', () => { if (siteSel.value === 'modrinth') loadModrinth(); });
+    sortSel.addEventListener('change', () => { if (siteSel.value === 'modrinth') loadModrinth(); });
+    const trBtn = $('modTranslate');
+    if (trBtn) trBtn.addEventListener('click', () => { if (siteSel.value === 'modrinth' && lastHits.length) { TR.clear(); translateAll(); } });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (siteSel.value === 'modrinth') loadModrinth(); else renderLinkOut();
+    });
+
+    loadModrinth();
+  }
+
+  /* ---------- 番茄小说搜索 ---------- */
+  function bindNovel(){
+    const form = $('novelForm'), input = $('novelInput'), out = $('novelResults');
+    if (!form || !out) return;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = input.value.trim(); if (!q) return;
+      const enc = encodeURIComponent(q);
+      let html = '';
+      if (/^\d{6,}$/.test(q)) {
+        html += '<div class="item"><h4>书号 ' + esc(q) + '</h4><div class="links">' +
+          '<a class="chip" href="https://fanqienovel.com/page/' + esc(q) + '" target="_blank" rel="noopener noreferrer">打开这本书<svg class="icon icon-sm"><use href="#i-external"/></svg></a>' +
+          '</div></div>';
+      }
+      html += '<div class="item"><h4>「' + esc(q) + '」</h4><div class="links">' +
+        '<a class="chip" href="https://fanqienovel.com/search/' + enc + '" target="_blank" rel="noopener noreferrer">去番茄小说搜（直接看）<svg class="icon icon-sm"><use href="#i-external"/></svg></a>' +
+        '<a class="chip" href="https://www.bing.com/search?q=' + enc + '+site%3Afanqienovel.com" target="_blank" rel="noopener noreferrer">必应搜一下</a>' +
+        '<a class="chip" href="https://github.com/search?q=' + enc + '+fanqienovel+downloader&type=repositories" target="_blank" rel="noopener noreferrer">GitHub 找下载器</a>' +
+        '</div></div>';
+      out.innerHTML = html;
     });
     input.focus();
   }
@@ -889,6 +1075,17 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
   backTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 
   /* ---------- 启动 ---------- */
+  /* ---------- 赞助弹窗 ---------- */
+  const sBtn = $('sponsorBtn'), sMask = $('sponsorModal'), sClose = $('sponsorClose');
+  if (sBtn && sMask) {
+    const openS = () => { sMask.hidden = false; };
+    const closeS = () => { sMask.hidden = true; };
+    sBtn.addEventListener('click', openS);
+    if (sClose) sClose.addEventListener('click', closeS);
+    sMask.addEventListener('click', (e) => { if (e.target === sMask) closeS(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sMask.hidden) closeS(); });
+  }
+
   $('year').textContent = new Date().getFullYear();
   renderTools('');
   observeReveal();
