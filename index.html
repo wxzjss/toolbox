@@ -233,6 +233,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
 .reveal.in{opacity:1;transform:none}
 
 /* 赞助 CTA + 弹窗 */
+.sponsor-ways{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 4px}
 .sponsor-cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
 .sponsor-mask{position:fixed;inset:0;z-index:200;background:rgba(4,8,18,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
 .sponsor-mask[hidden]{display:none}
@@ -252,6 +253,14 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
 .mod-desc{font-size:13px;color:var(--muted);line-height:1.55;margin:6px 0 0}
 }
 </style>
+
+<style>
+.sponsor-cta .btn{font-size:15px;padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,#ff8fb1,#ff5c8a);color:#fff;border:none;box-shadow:0 6px 22px rgba(255,92,138,.35);animation:spPulse 2.4s ease-in-out infinite}
+.sponsor-cta .btn:hover{transform:translateY(-1px)}
+@keyframes spPulse{0%,100%{box-shadow:0 6px 22px rgba(255,92,138,.3)}50%{box-shadow:0 8px 30px rgba(255,92,138,.55)}}
+.nav-sponsor{color:#ff7aa5!important;font-weight:700}
+@media (prefers-reduced-motion:reduce){.sponsor-cta .btn{animation:none}}
+</style>
 </head>
 <body>
 
@@ -263,7 +272,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
     </a>
     <nav class="nav-links">
       <a href="#free">免费工具</a>
-      <a href="#pro">付费赞助</a>
+      <a href="#pro" class="nav-sponsor">♡ 赞助</a>
       <a href="#about">关于</a>
     </nav>
     <div class="nav-tools">
@@ -339,7 +348,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
         <p class="hint" style="margin:0">赞助全凭自愿，免费工具照常全部可用。</p>
       </div>
       <button class="btn btn-primary" type="button" id="sponsorBtn" style="margin-left:auto">
-        <svg class="icon icon-sm"><use href="#i-shield"/></svg> 赞助本站
+        <svg class="icon icon-sm"><use href="#i-shield"/></svg> 赞助本站 · 感谢你
       </button>
     </div>
 
@@ -374,11 +383,12 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
 </button>
 <div id="toast" role="status"></div>
 <!-- 赞助弹窗 -->
+<!-- 赞助弹窗 -->
 <div class="sponsor-mask" id="sponsorModal" hidden>
   <div class="sponsor-dialog" role="dialog" aria-modal="true" aria-labelledby="sponsorTitle">
     <button class="icon-btn sp" type="button" id="sponsorClose" title="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
     <h3 id="sponsorTitle">赞助本站</h3>
-    <p class="hint" style="margin:0 0 14px">扫码即可，备注需求也行；不赞助也照样用全部免费工具。</p>
+    <p class="hint" style="margin:0 0 14px">本站所有工具永久免费，不赞助也照样全用。真觉得好用，扫下面任意一个码支持一下</p>
     <div class="pay">
       <figure>
         <img src="pay-wechat.png" alt="微信支付二维码" loading="lazy">
@@ -389,9 +399,13 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
         <figcaption>支付宝扫码赞助</figcaption>
       </figure>
     </div>
+    <p class="hint" style="margin:14px 0 0">不花钱也能支持：</p>
+    <div class="sponsor-ways">
+      <a class="btn btn-primary" href="https://github.com/wxzjss/toolbox" target="_blank" rel="noopener noreferrer">GitHub 点个 Star</a>
+      <button class="btn" type="button" id="sponsorShare">分享给朋友</button>
+    </div>
   </div>
 </div>
-
 
 <!-- SVG 图标库 -->
 <svg style="display:none" aria-hidden="true">
@@ -538,7 +552,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
       <div class="notice warn"><svg class="icon"><use href="#i-shield"/></svg><span>公开代理不稳定、有隐私风险，仅供合法测试；别用它登账号或传密码。</span></div>
     `),
 
-    mod: () => panelShell('mod', '游戏 Mod 浏览', 'i-cpu', `
+mod: () => panelShell('mod', '游戏 Mod 浏览', 'i-cpu', `
       <p class="panel-intro">选个 Mod 站、再选个游戏，直接列出这个游戏的 Mod；英文标题和简介自动翻成中文，还能按分类、加载器、排序来筛。</p>
       <div class="row" style="align-items:flex-end">
         <label class="field-label" style="margin:0;flex:0 0 auto">Mod 站
@@ -675,16 +689,14 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
         </div>`).join('')}
     `),
 
-    novel: () => panelShell('novel', '番茄小说搜索', 'i-file', `
-      <p class="panel-intro">输入书名或作者名，一站直达番茄小说的搜索结果页；也能直接贴书号打开那本书。</p>
+    novel: () => panelShell('novel', '番茄小说', 'i-file', `
+      <p class="panel-intro">输入书名或作者名，搜到直接在线看或下载目录。</p>
       <form id="novelForm" class="row">
-        <input class="field" id="novelInput" type="search" placeholder="例如：斗破苍穹 / 作者名 / 书号 7143038691944959011" style="flex:1;min-width:220px" required>
-        <button class="btn btn-primary" type="submit"><svg class="icon icon-sm"><use href="#i-search"/></svg>搜一下</button>
+        <input class="field" id="novelInput" type="search" placeholder="书名 / 作者名，例如：十日终焉">
+        <button class="btn" type="submit">搜索</button>
       </form>
-      <div class="list" id="novelResults"><div class="empty">搜出来点「去番茄小说搜」就能直接看</div></div>
-      <p class="hint">番茄站的接口没开放跨域，所以站内没法直接抓目录和正文；这里帮你直达它的搜索页，看和下载都在官方页面里完成。</p>
-    `)
-  };
+      <div class="list" id="novelResults"><div class="empty">输入书名或作者名，点「搜索」。</div></div>
+    `)  };
 
   function openTool(id){
     currentTool = id;
@@ -858,8 +870,7 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
     const showResults = () => {
       if (!lastHits.length) { out.innerHTML = '<div class="empty">没搜到，换个关键词或换个筛选试试</div>'; return; }
       out.innerHTML = lastHits.map(h => {
-        const cleanT = (x) => (x || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-        const tT = cleanT(TR.get(h.title)), tD = cleanT(TR.get(h.description));
+        const tT = TR.get(h.title) || '', tD = TR.get(h.description) || '';
         return '<div class="item">' +
           '<h4><a href="https://modrinth.com/mod/' + esc(h.slug) + '" target="_blank" rel="noopener noreferrer">' + esc(tT || h.title) + '</a></h4>' +
           (tT ? '<div class="mod-orig">' + esc(h.title) + '</div>' : '') +
@@ -872,13 +883,12 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
     };
 
     const trOne = async (text) => {
-      if (!text || TR.has(text)) return (TR.get(text) || '').replace(/<[^>]+>/g, '').trim();
+      if (!text || TR.has(text)) return TR.get(text) || '';
       if (!/[a-zA-Z]/.test(text)) return '';
       try {
         const r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text.slice(0, 450)) + '&langpair=en|zh-CN');
         const d = await r.json();
-        let t = (d && d.responseData && d.responseData.translatedText) || '';
-        t = t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+        const t = (d && d.responseData && d.responseData.translatedText) || '';
         if (t && t !== text) { TR.set(text, t); saveTR(); return t; }
       } catch (e) {}
       return '';
@@ -889,20 +899,16 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
       translating = true;
       if (trOut) trOut.textContent = '自动翻译中…';
       let n = 0;
-      const jobs = [];
       for (const h of lastHits) {
-        jobs.push(trOne(h.title).then(v => { if (v) n++; }));
-        if (h.description) jobs.push(trOne(h.description).then(v => { if (v) n++; }));
+        if (await trOne(h.title)) n++;
+        if (h.description && await trOne(h.description)) n++;
       }
-      await Promise.all(jobs);
       translating = false;
       if (trOut) trOut.textContent = n ? '已翻好 ' + n + ' 条（机器翻译）' : (lastHits.length ? '翻译没成功，先看原文吧' : '');
       showResults();
     };
 
-    let modSeq = 0;
     const loadModrinth = async () => {
-      const mySeq = ++modSeq;
       out.innerHTML = '<div class="empty">加载中…</div>';
       const facets = [['project_type:mod']];
       if (cat) facets.push(['categories:' + cat]);
@@ -912,7 +918,6 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
         const r = await fetch('https://api.modrinth.com/v2/search?' + p.toString());
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const d = await r.json();
-        if (mySeq !== modSeq) return;
         lastHits = d.hits || [];
         showResults();
         if (lastHits.length) translateAll();
@@ -945,27 +950,120 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
   }
 
   /* ---------- 番茄小说搜索 ---------- */
+    /* ---------- 番茄小说：搜书名/作者 → 目录 → 在线阅读 / 下载 ---------- */
+  const FQ_PROXY = (u) => 'https://cors-proxy.net/?u=' + encodeURIComponent(u);
+  const FQ_FONT_URL = 'https://lf6-awef.bytetos.com/obj/awesome-font/c/dc027189e0ba4cd.woff';
+  function fqState(html){
+    const k = html.indexOf('__INITIAL_STATE__');
+    if (k < 0) return null;
+    const b = html.indexOf('{', k);
+    let dep = 0, end = b;
+    for (let i = b; i < html.length; i++){
+      const c = html[i];
+      if (c === '{') dep++;
+      else if (c === '}'){ dep--; if (!dep){ end = i + 1; break; } }
+    }
+    try { return JSON.parse(html.slice(b, end)); } catch (e) { return null; }
+  }
+  function fqEnsureFont(){
+    if (document.getElementById('fqfont-style')) return;
+    const st = document.createElement('style');
+    st.id = 'fqfont-style';
+    st.textContent = '@font-face{font-family:fqbody;src:url(' + FQ_FONT_URL + ') format("woff");font-display:swap}.fq-body{font-family:fqbody,serif;line-height:1.9;font-size:16px}.fq-body p{margin:0 0 1em}';
+    document.head.appendChild(st);
+  }
   function bindNovel(){
     const form = $('novelForm'), input = $('novelInput'), out = $('novelResults');
     if (!form || !out) return;
-    form.addEventListener('submit', (e) => {
+    fqEnsureFont();
+    const get = async (u) => (await fetch(FQ_PROXY(u))).text();
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const q = input.value.trim(); if (!q) return;
-      const enc = encodeURIComponent(q);
-      let html = '';
-      if (/^\d{6,}$/.test(q)) {
-        html += '<div class="item"><h4>书号 ' + esc(q) + '</h4><div class="links">' +
-          '<a class="chip" href="https://fanqienovel.com/page/' + esc(q) + '" target="_blank" rel="noopener noreferrer">打开这本书<svg class="icon icon-sm"><use href="#i-external"/></svg></a>' +
-          '</div></div>';
+      out.innerHTML = '<div class="empty">搜索中…（走公开搜索接口，大概要 20 秒）</div>';
+      try {
+        let ids = [];
+        if (/^\d{6,}$/.test(q)) ids = [q];
+        else {
+          const x = await get('https://so.toutiao.com/search?keyword=' + encodeURIComponent(q + ' 番茄小说'));
+          let xd = x; try { xd = decodeURIComponent(x); } catch (e) {}
+          ids = [...new Set([...xd.matchAll(/fanqienovel\.com\/page\/(\d+)/g)].map(m => m[1]))].slice(0, 6);
+        }
+        if (!ids.length) { out.innerHTML = '<div class="empty">没搜到，换个关键词，或者直接输入书号。</div>'; return; }
+        out.innerHTML = ids.map(id =>
+          '<div class="item"><h4>书号 ' + esc(id) + '</h4><div class="links">' +
+          '<a class="chip" href="https://fanqienovel.com/page/' + esc(id) + '" target="_blank" rel="noopener noreferrer">打开书页</a>' +
+          '<button class="chip" type="button" data-fqdir="' + esc(id) + '">看目录 / 在线阅读</button>' +
+          '</div></div>'
+        ).join('');
+      } catch (err) {
+        out.innerHTML = '<div class="empty">搜索失败：' + esc(err.message) + '</div>';
       }
-      html += '<div class="item"><h4>「' + esc(q) + '」</h4><div class="links">' +
-        '<a class="chip" href="https://fanqienovel.com/search/' + enc + '" target="_blank" rel="noopener noreferrer">去番茄小说搜（直接看）<svg class="icon icon-sm"><use href="#i-external"/></svg></a>' +
-        '<a class="chip" href="https://www.bing.com/search?q=' + enc + '+site%3Afanqienovel.com" target="_blank" rel="noopener noreferrer">必应搜一下</a>' +
-        '<a class="chip" href="https://github.com/search?q=' + enc + '+fanqienovel+downloader&type=repositories" target="_blank" rel="noopener noreferrer">GitHub 找下载器</a>' +
-        '</div></div>';
-      out.innerHTML = html;
     });
-    input.focus();
+
+    out.addEventListener('click', async (e) => {
+      const db = e.target.closest('button[data-fqdir]');
+      if (db) {
+        const id = db.getAttribute('data-fqdir');
+        out.innerHTML = '<div class="empty">加载目录…</div>';
+        try {
+          const j = JSON.parse(await get('https://fanqienovel.com/api/reader/directory/detail?bookId=' + id));
+          const d = j.data || {};
+          const vols = d.chapterListWithVolume || [];
+          const names = d.volumeNameList || [];
+          let html = '<div class="item"><h4>目录</h4>';
+          vols.forEach((chs, vi) => {
+            const vn = names[vi];
+            const vname = typeof vn === 'string' ? vn : (vn && (vn.volumeName || vn.name) || ('第 ' + (vi + 1) + ' 卷'));
+            html += '<details' + (vi === 0 ? ' open' : '') + '><summary>' + esc(vname) + '（' + chs.length + ' 章）</summary><div class="links">';
+            chs.forEach(c => {
+              html += '<button class="chip" type="button" data-fqread="' + esc(c.itemId) + '">' + esc(c.title) + '</button>';
+            });
+            html += '</div></details>';
+          });
+          html += '</div>';
+          out.innerHTML = html;
+        } catch (err) {
+          out.innerHTML = '<div class="empty">目录加载失败：' + esc(err.message) + '</div>';
+        }
+      }
+
+      const rb = e.target.closest('button[data-fqread]');
+      if (rb) {
+        const itemId = rb.getAttribute('data-fqread');
+        out.innerHTML = '<div class="empty">加载正文…</div>';
+        try {
+          const st = fqState(await get('https://fanqienovel.com/reader/' + itemId));
+          const cd = st && st.reader && st.reader.chapterData;
+          if (!cd) { out.innerHTML = '<div class="empty">正文没拿到（可能这一章要付费或接口变了）。</div>'; return; }
+          window._fqCur = cd;
+          out.innerHTML = '<div class="item"><h4>' + esc(cd.bookName || '') + ' · ' + esc(cd.title || '') + '</h4>' +
+            '<div class="links">' +
+            (cd.preItemId ? '<button class="chip" type="button" data-fqread="' + esc(cd.preItemId) + '">上一章</button>' : '') +
+            (cd.nextItemId ? '<button class="chip" type="button" data-fqread="' + esc(cd.nextItemId) + '">下一章</button>' : '') +
+            '<button class="chip" type="button" data-fqdl="1">下载本章 HTML</button>' +
+            '</div>' +
+            '<div class="fq-body">' + (cd.content || '').replace(/<img[^>]*>/g, '') + '</div></div>';
+        } catch (err) {
+          out.innerHTML = '<div class="empty">正文加载失败：' + esc(err.message) + '</div>';
+        }
+      }
+
+      const dl = e.target.closest('button[data-fqdl]');
+      if (dl && window._fqCur) {
+        const cd = window._fqCur;
+        const safe = ((cd.bookName || '番茄小说') + ' ' + (cd.title || '')).replace(/[\\/:*?"<>|]/g, '_');
+        const doc = '<!doctype html><meta charset="utf-8"><title>' + esc(cd.title || '') + '</title>' +
+          '<style>@font-face{font-family:fqbody;src:url(' + FQ_FONT_URL + ') format("woff")}body{font-family:fqbody,serif;line-height:1.9;max-width:800px;margin:2em auto;padding:0 1em}h1{font-size:1.2em}img{max-width:100%}</style>' +
+          '<h1>' + esc(cd.bookName || '') + ' · ' + esc(cd.title || '') + '</h1>' + (cd.content || '').replace(/<img[^>]*>/g, '');
+        const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = safe + '.html';
+        document.body.appendChild(a); a.click(); a.remove();
+      }
+    });
   }
 
   /* ---------- 修复包 ---------- */
@@ -1085,6 +1183,16 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0;color:var
     sMask.addEventListener('click', (e) => { if (e.target === sMask) closeS(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sMask.hidden) closeS(); });
   }
+
+  const sShare = $('sponsorShare');
+  if (sShare) sShare.addEventListener('click', async () => {
+    const url = location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      sShare.textContent = '已复制链接 ✓';
+      setTimeout(() => { sShare.innerHTML = '<svg class="icon icon-sm"><use href="#i-copy"/></svg> 复制链接分享给朋友'; }, 1800);
+    } catch (err) { window.prompt('复制这个链接分享给朋友：', url); }
+  });
 
   $('year').textContent = new Date().getFullYear();
   renderTools('');
